@@ -7,3 +7,4 @@ venv/
 *.log
 database/*.sqlite3
 database/.session_secret
+*.csv
