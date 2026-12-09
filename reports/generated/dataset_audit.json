@@ -1,0 +1,427 @@
+{
+  "emscad": {
+    "file": "fake_job_postings.csv",
+    "bytes": 50059969,
+    "rows": 17880,
+    "columns_count": 18,
+    "columns": [
+      {
+        "name": "job_id",
+        "dtype": "int64"
+      },
+      {
+        "name": "title",
+        "dtype": "object"
+      },
+      {
+        "name": "location",
+        "dtype": "object"
+      },
+      {
+        "name": "department",
+        "dtype": "object"
+      },
+      {
+        "name": "salary_range",
+        "dtype": "object"
+      },
+      {
+        "name": "company_profile",
+        "dtype": "object"
+      },
+      {
+        "name": "description",
+        "dtype": "object"
+      },
+      {
+        "name": "requirements",
+        "dtype": "object"
+      },
+      {
+        "name": "benefits",
+        "dtype": "object"
+      },
+      {
+        "name": "telecommuting",
+        "dtype": "int64"
+      },
+      {
+        "name": "has_company_logo",
+        "dtype": "int64"
+      },
+      {
+        "name": "has_questions",
+        "dtype": "int64"
+      },
+      {
+        "name": "employment_type",
+        "dtype": "object"
+      },
+      {
+        "name": "required_experience",
+        "dtype": "object"
+      },
+      {
+        "name": "required_education",
+        "dtype": "object"
+      },
+      {
+        "name": "industry",
+        "dtype": "object"
+      },
+      {
+        "name": "function",
+        "dtype": "object"
+      },
+      {
+        "name": "fraudulent",
+        "dtype": "int64"
+      }
+    ],
+    "target": "fraudulent",
+    "class_counts": {
+      "0": 17014,
+      "1": 866
+    },
+    "missing_cells": 70106,
+    "missing_by_column": {
+      "salary_range": 15012,
+      "department": 11547,
+      "required_education": 8105,
+      "benefits": 7212,
+      "required_experience": 7050,
+      "function": 6455,
+      "industry": 4903,
+      "employment_type": 3471,
+      "company_profile": 3308,
+      "requirements": 2696,
+      "location": 346,
+      "description": 1
+    },
+    "duplicate_rows": 0,
+    "numeric_target_correlations": {
+      "has_company_logo": -0.2619713430432117,
+      "has_questions": -0.09162725935726225,
+      "job_id": 0.07987229440136077,
+      "telecommuting": 0.03452287687710723
+    },
+    "quality_flags": [
+      "Missing values require pipeline-level handling."
+    ],
+    "suitability": {
+      "direct": [
+        "job text",
+        "structured job fields",
+        "recruitment fraud target"
+      ],
+      "not_available": [
+        "labeled screenshots",
+        "paired URL/image examples"
+      ]
+    }
+  },
+  "phiusiiL": {
+    "file": "PhiUSIIL_Phishing_URL_Dataset.csv",
+    "bytes": 56854345,
+    "rows": 235795,
+    "columns_count": 56,
+    "columns": [
+      {
+        "name": "FILENAME",
+        "dtype": "object"
+      },
+      {
+        "name": "URL",
+        "dtype": "object"
+      },
+      {
+        "name": "URLLength",
+        "dtype": "int64"
+      },
+      {
+        "name": "Domain",
+        "dtype": "object"
+      },
+      {
+        "name": "DomainLength",
+        "dtype": "int64"
+      },
+      {
+        "name": "IsDomainIP",
+        "dtype": "int64"
+      },
+      {
+        "name": "TLD",
+        "dtype": "object"
+      },
+      {
+        "name": "URLSimilarityIndex",
+        "dtype": "float64"
+      },
+      {
+        "name": "CharContinuationRate",
+        "dtype": "float64"
+      },
+      {
+        "name": "TLDLegitimateProb",
+        "dtype": "float64"
+      },
+      {
+        "name": "URLCharProb",
+        "dtype": "float64"
+      },
+      {
+        "name": "TLDLength",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfSubDomain",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasObfuscation",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfObfuscatedChar",
+        "dtype": "int64"
+      },
+      {
+        "name": "ObfuscationRatio",
+        "dtype": "float64"
+      },
+      {
+        "name": "NoOfLettersInURL",
+        "dtype": "int64"
+      },
+      {
+        "name": "LetterRatioInURL",
+        "dtype": "float64"
+      },
+      {
+        "name": "NoOfDegitsInURL",
+        "dtype": "int64"
+      },
+      {
+        "name": "DegitRatioInURL",
+        "dtype": "float64"
+      },
+      {
+        "name": "NoOfEqualsInURL",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfQMarkInURL",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfAmpersandInURL",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfOtherSpecialCharsInURL",
+        "dtype": "int64"
+      },
+      {
+        "name": "SpacialCharRatioInURL",
+        "dtype": "float64"
+      },
+      {
+        "name": "IsHTTPS",
+        "dtype": "int64"
+      },
+      {
+        "name": "LineOfCode",
+        "dtype": "int64"
+      },
+      {
+        "name": "LargestLineLength",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasTitle",
+        "dtype": "int64"
+      },
+      {
+        "name": "Title",
+        "dtype": "object"
+      },
+      {
+        "name": "DomainTitleMatchScore",
+        "dtype": "float64"
+      },
+      {
+        "name": "URLTitleMatchScore",
+        "dtype": "float64"
+      },
+      {
+        "name": "HasFavicon",
+        "dtype": "int64"
+      },
+      {
+        "name": "Robots",
+        "dtype": "int64"
+      },
+      {
+        "name": "IsResponsive",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfURLRedirect",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfSelfRedirect",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasDescription",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfPopup",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfiFrame",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasExternalFormSubmit",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasSocialNet",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasSubmitButton",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasHiddenFields",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasPasswordField",
+        "dtype": "int64"
+      },
+      {
+        "name": "Bank",
+        "dtype": "int64"
+      },
+      {
+        "name": "Pay",
+        "dtype": "int64"
+      },
+      {
+        "name": "Crypto",
+        "dtype": "int64"
+      },
+      {
+        "name": "HasCopyrightInfo",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfImage",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfCSS",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfJS",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfSelfRef",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfEmptyRef",
+        "dtype": "int64"
+      },
+      {
+        "name": "NoOfExternalRef",
+        "dtype": "int64"
+      },
+      {
+        "name": "label",
+        "dtype": "int64"
+      }
+    ],
+    "target": "label",
+    "class_counts": {
+      "0": 100945,
+      "1": 134850
+    },
+    "missing_cells": 0,
+    "missing_by_column": {},
+    "duplicate_rows": 0,
+    "numeric_target_correlations": {
+      "URLSimilarityIndex": 0.8603580349950561,
+      "HasSocialNet": 0.7842545048611174,
+      "HasCopyrightInfo": 0.7433575121575826,
+      "HasDescription": 0.6902317838721201,
+      "IsHTTPS": 0.6091318990621681,
+      "DomainTitleMatchScore": 0.584904581546974,
+      "HasSubmitButton": 0.5785609362364156,
+      "IsResponsive": 0.5486075477021791,
+      "URLTitleMatchScore": 0.5394186582391072,
+      "SpacialCharRatioInURL": -0.5335367395646079,
+      "HasHiddenFields": 0.5077314631770538,
+      "HasFavicon": 0.49371066140795805,
+      "URLCharProb": 0.4697485899604126,
+      "CharContinuationRate": 0.4677352998341208,
+      "HasTitle": 0.45972468196678845,
+      "DegitRatioInURL": -0.432032148469367,
+      "Robots": 0.39261993295674086,
+      "NoOfJS": 0.3735000743129739,
+      "LetterRatioInURL": -0.36779433694229174,
+      "Pay": 0.35974655776652503,
+      "NoOfOtherSpecialCharsInURL": -0.3588907898975622,
+      "NoOfSelfRef": 0.316210934594145,
+      "DomainLength": -0.2831518897971002,
+      "NoOfImage": 0.2746576771104897,
+      "LineOfCode": 0.2722569038851917,
+      "NoOfExternalRef": 0.25862679982558456,
+      "NoOfLettersInURL": -0.2580904986712053,
+      "URLLength": -0.23344507450505567,
+      "NoOfiFrame": 0.22582228184745096,
+      "Bank": 0.18895899537842964,
+      "NoOfDegitsInURL": -0.17798040993403197,
+      "NoOfQMarkInURL": -0.17562142325541863,
+      "HasExternalFormSubmit": 0.16757350654390898,
+      "HasPasswordField": 0.13818288763616837,
+      "NoOfEmptyRef": 0.10923484909816714,
+      "Crypto": 0.09960999331335088,
+      "TLDLegitimateProb": 0.09738926357111853,
+      "TLDLength": -0.07915862308106522,
+      "NoOfEqualsInURL": -0.07696317102518686,
+      "NoOfSelfRedirect": -0.07646302933726293,
+      "NoOfCSS": 0.06810899607762137,
+      "IsDomainIP": -0.060202489834388584,
+      "HasObfuscation": -0.052472740482021024,
+      "NoOfPopup": 0.04739104099530868,
+      "NoOfURLRedirect": -0.0464561378501761,
+      "ObfuscationRatio": -0.04191473986003089,
+      "LargestLineLength": -0.041110561921196144,
+      "NoOfAmpersandInURL": -0.03462192236770192,
+      "NoOfObfuscatedChar": -0.015314565572224242,
+      "NoOfSubDomain": -0.005955129316836138
+    },
+    "quality_flags": [],
+    "suitability": {
+      "direct": [
+        "independent URL phishing classification"
+      ],
+      "not_available": [
+        "recruitment fraud target",
+        "paired job advertisements"
+      ],
+      "raw_url_note": "Page-content columns require page inspection and are not raw-URL features.",
+      "label_note": "Observed examples suggest 0=phishing and 1=legitimate; verify official label key."
+    }
+  }
+}

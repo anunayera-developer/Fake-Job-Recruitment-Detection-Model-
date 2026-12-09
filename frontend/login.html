@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5273ef">
+  <title>Sign In | JobShield AI</title>
+  <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+  <main class="auth-frame page-transition">
+    <aside class="visual-panel">
+      <a class="visual-top" href="/" data-transition><span class="visual-mark">J</span><span>JOBSHIELD AI</span></a>
+      <div class="visual-copy">
+        <div class="visual-eyebrow">Recruitment risk intelligence</div>
+        <h1>Look closer before you apply.</h1>
+        <p>Assess job-ad text, application links, screenshots, and PDFs with independent model signals.</p>
+      </div>
+      <div class="visual-signals"><span class="visual-signal"><strong>01</strong>Job text</span><span class="visual-signal"><strong>02</strong>URL signal</span><span class="visual-signal"><strong>03</strong>Document OCR</span></div>
+    </aside>
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="form-brand"><span class="form-brand-mark"><span>J</span></span><span class="form-brand-name">JOBSHIELD AI</span></div>
+        <h1 class="form-title">Welcome back</h1>
+        <p class="form-subtitle">Sign in to continue to your safety workspace.</p>
+        <form id="login-form">
+          <div class="auth-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" maxlength="320" required></div>
+          <div class="auth-field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="256" required></div>
+          <div class="field-row"><a class="auth-link" href="/forgot-password" data-transition>Forgot password?</a></div>
+          <button class="auth-submit" type="submit">Sign in</button>
+          <p class="auth-message" id="login-message" role="status"></p>
+        </form>
+        <p class="auth-switch">New to JobShield? <a class="auth-link" href="/signup" data-transition>Create an account</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/static/auth.js" defer></script>
+</body>
+</html>

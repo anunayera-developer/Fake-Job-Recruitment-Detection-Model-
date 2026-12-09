@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5273ef">
+  <title>Create Account | JobShield AI</title>
+  <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+  <main class="auth-frame page-transition">
+    <aside class="visual-panel">
+      <a class="visual-top" href="/" data-transition><span class="visual-mark">J</span><span>JOBSHIELD AI</span></a>
+      <div class="visual-copy">
+        <div class="visual-eyebrow">Make your next move informed</div>
+        <h1>Safer applications start with better signals.</h1>
+        <p>Keep your assessments together, compare evidence, and review each model’s explanation.</p>
+      </div>
+      <div class="visual-signals"><span class="visual-signal"><strong>Private</strong>Your history</span><span class="visual-signal"><strong>Clear</strong>Separate models</span><span class="visual-signal"><strong>Measured</strong>Feature trade-offs</span></div>
+    </aside>
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="form-brand"><span class="form-brand-mark"><span>J</span></span><span class="form-brand-name">JOBSHIELD AI</span></div>
+        <h1 class="form-title">Create your account</h1>
+        <p class="form-subtitle">Your private workspace for recruitment risk analysis.</p>
+        <form id="signup-form">
+          <div class="auth-field"><label for="full-name">Full name</label><input id="full-name" name="full_name" autocomplete="name" placeholder="Your name" maxlength="150" required></div>
+          <div class="auth-field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="320" required></div>
+          <div class="auth-field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" placeholder="12+ characters and a digit" minlength="12" maxlength="256" required></div>
+          <button class="auth-submit" type="submit">Create account</button>
+          <p class="auth-message" id="signup-message" role="status"></p>
+        </form>
+        <p class="auth-switch">Already registered? <a class="auth-link" href="/login" data-transition>Sign in</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/static/auth.js" defer></script>
+</body>
+</html>

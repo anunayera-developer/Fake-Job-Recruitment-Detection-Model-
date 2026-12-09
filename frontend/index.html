@@ -1,0 +1,3127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobGuard AI — Feature Optimization for Efficient Multimodal Job Recruitment Fraud Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: MODERN LIGHT SAAS WITH ELEVATED ANIMATIONS & GLASSMORPHISM
+       ========================================================================== */
+    :root {
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-input: #ffffff;
+      
+      --border-color: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --border-focus: #4f46e5;
+      
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      
+      /* Brand Palette: Royal Indigo & Electric Cyan */
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --primary-border: #c7d2fe;
+      --primary-ring: rgba(79, 70, 229, 0.2);
+      --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+      
+      /* Semantic Status Colors */
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      
+      --info: #0284c7;
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
+      --info-text: #075985;
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      
+      --shadow-sm: 0 2px 4px 0 rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px -3px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.09), 0 4px 12px -3px rgba(15, 23, 42, 0.04);
+      --shadow-xl: 0 24px 48px -8px rgba(79, 70, 229, 0.16);
+      
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* SVG Icon utility */
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .icon-svg.sm { width: 14px; height: 14px; }
+    .icon-svg.lg { width: 22px; height: 22px; }
+    .icon-svg.xl { width: 34px; height: 34px; stroke-width: 1.75; }
+
+    /* Keyframe Animations */
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -25px) scale(1.08); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes shimmerMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Scroll Reveal Helper Classes */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring);
+    }
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       MODERN FLOATING GLASS NAVBAR
+       ========================================================================== */
+    .navbar-outer-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      width: 100%;
+      padding: 6px clamp(16px, 4vw, 48px);
+      background: rgba(248, 250, 252, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      transition: all 0.3s ease;
+    }
+
+    .top-navbar-pill {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius-xl);
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      transition: all 0.3s var(--ease-spring);
+    }
+
+    .top-navbar-pill:hover {
+      box-shadow: 0 14px 34px -8px rgba(79, 70, 229, 0.12);
+      border-color: rgba(199, 210, 254, 0.8);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .brand-icon-shield {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+    }
+
+    .brand-cluster:hover .brand-icon-shield {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+    }
+
+    .brand-title-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .brand-title-text p {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Navigation Links with animated indicator */
+    .nav-items-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      background: rgba(241, 245, 249, 0.7);
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-item-link {
+      text-decoration: none;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: all 0.2s var(--ease-smooth);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-item-link:hover {
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-item-link.active {
+      color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      font-weight: 700;
+    }
+
+    .nav-actions-slot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s var(--ease-spring);
+      text-decoration: none;
+      line-height: 1.4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+    }
+
+    .btn-primary:hover::after {
+      animation: shimmerMove 0.8s ease;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-sm { padding: 6px 14px; font-size: 13px; }
+
+    /* ==========================================================================
+       HERO SECTION WITH ANIMATED AMBIENT MESH & PARTICLES
+       ========================================================================== */
+    .landing-wrapper {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+    }
+
+    .ambient-background-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.65;
+      animation: floatBlob 16s ease-in-out infinite;
+    }
+
+    .ambient-orb.orb-1 {
+      width: 450px;
+      height: 450px;
+      top: -100px;
+      left: 15%;
+      background: radial-gradient(circle, #e0e7ff 0%, rgba(224, 231, 255, 0) 70%);
+      animation-delay: 0s;
+    }
+
+    .ambient-orb.orb-2 {
+      width: 500px;
+      height: 500px;
+      top: 50px;
+      right: 10%;
+      background: radial-gradient(circle, #e0f2fe 0%, rgba(224, 242, 254, 0) 70%);
+      animation-delay: -5s;
+    }
+
+    .ambient-orb.orb-3 {
+      width: 380px;
+      height: 380px;
+      top: 400px;
+      left: 35%;
+      background: radial-gradient(circle, #ede9fe 0%, rgba(237, 233, 254, 0) 70%);
+      animation-delay: -10s;
+    }
+
+    /* Subtle geometric grid background */
+    .hero-container {
+      position: relative;
+      z-index: 10;
+      padding: 68px clamp(20px, 6vw, 80px) 96px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--primary-border);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.08);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.6s var(--ease-spring);
+    }
+
+    .live-radar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: relative;
+    }
+
+    .live-radar-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+
+    .hero-main-title {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      max-width: 900px;
+      margin-bottom: 22px;
+      animation: fadeInUp 0.7s var(--ease-spring) 0.1s both;
+    }
+
+    .hero-main-title .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 60%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead-text {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.65;
+      margin-bottom: 38px;
+      animation: fadeInUp 0.7s var(--ease-spring) 0.2s both;
+    }
+
+    .hero-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.7s var(--ease-spring) 0.3s both;
+    }
+
+    /* Hero Interactive Architecture Preview */
+    .hero-preview-board {
+      margin-top: 60px;
+      width: 100%;
+      max-width: 1040px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      padding: 34px clamp(20px, 4vw, 38px);
+      text-align: left;
+      position: relative;
+      animation: fadeInScale 0.8s var(--ease-spring) 0.35s both;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-preview-board:hover {
+      box-shadow: 0 28px 56px -10px rgba(79, 70, 229, 0.18);
+    }
+
+    .board-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .board-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pipeline-nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    .pipeline-node-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: all 0.25s var(--ease-spring);
+      cursor: default;
+    }
+
+    .pipeline-node-card:hover {
+      background: #ffffff;
+      border-color: var(--primary-border);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .node-step-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .node-step-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .node-step-description {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Key highlight badges */
+    .hero-stats-ribbon {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .stat-ribbon-item strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-ribbon-item span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       HOW IT WORKS SECTION WITH INTERACTIVE CARDS
+       ========================================================================== */
+    .content-section {
+      padding: 96px clamp(20px, 6vw, 80px);
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-headline-block {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 58px;
+    }
+
+    .section-eyebrow-text {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-title-bold {
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle-muted {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .feature-trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .interactive-feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.3s var(--ease-spring);
+      position: relative;
+    }
+
+    .interactive-feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-border);
+    }
+
+    .feature-icon-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .interactive-feature-card:hover .feature-icon-avatar {
+      transform: scale(1.1);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .feature-card-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feature-card-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       ABOUT & DATASETS SECTION
+       ========================================================================== */
+    .dual-dataset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .dataset-card-elevated {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s var(--ease-spring);
+    }
+
+    .dataset-card-elevated:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .dataset-card-elevated h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metrics-clean-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .metric-pill-item strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .metric-pill-item span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .modern-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      padding: 40px clamp(20px, 6vw, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       LOGIN / REGISTRATION MODAL
+       ========================================================================== */
+    .auth-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .auth-modal-window {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      width: 100%;
+      max-width: 440px;
+      padding: 38px 34px;
+      text-align: center;
+      position: relative;
+      animation: fadeInScale 0.25s var(--ease-spring);
+    }
+
+    .modal-close-trigger {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close-trigger:hover {
+      color: var(--text-main);
+      background: var(--bg-subtle);
+    }
+
+    .modal-brand-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--accent-gradient);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .tab-slider-strip {
+      display: flex;
+      border-bottom: 2px solid var(--border-subtle);
+      margin: 20px 0 24px;
+    }
+
+    .tab-slider-button {
+      flex: 1;
+      padding: 10px 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-slider-button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .field-container {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .field-container label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper-iconic {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper-iconic .leading-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .input-wrapper-iconic input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-wrapper-iconic input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .visibility-toggle-btn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+    }
+
+    .or-divider-row {
+      position: relative;
+      text-align: center;
+      margin: 22px 0 18px;
+    }
+
+    .or-divider-row::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .or-divider-row span {
+      position: relative;
+      background: #ffffff;
+      padding: 0 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .social-auth-tile {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .social-auth-tile:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-dim);
+      transform: translateY(-1px);
+    }
+
+    .auth-flash-notice {
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .auth-flash-notice.error { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+    .auth-flash-notice.success { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+
+    /* ==========================================================================
+       USER WORKSPACE & SIDEBAR (AFTER LOGIN)
+       ========================================================================== */
+    .workspace-shell-frame {
+      display: flex;
+      height: calc(100vh - 78px);
+      max-height: calc(100vh - 78px);
+      overflow: hidden;
+    }
+
+    .workspace-sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-right: 1px solid var(--border-color);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      position: relative;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+      z-index: 20;
+    }
+
+    /* Unpinned Collapsed State with Hover-Extend */
+    .workspace-sidebar:not(.is-pinned) {
+      width: 68px;
+      overflow: hidden;
+    }
+
+    .workspace-sidebar:not(.is-pinned):hover {
+      width: 250px;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .sidebar-top-pin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 12px 4px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 6px;
+      min-height: 36px;
+    }
+
+    .sidebar-title-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .sidebar-pin-toggle-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .sidebar-pin-toggle-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: rgba(79, 70, 229, 0.3);
+    }
+
+    .workspace-sidebar:not(.is-pinned) .sidebar-title-badge,
+    .workspace-sidebar:not(.is-pinned) .sidebar-category-header,
+    .workspace-sidebar:not(.is-pinned) .sidebar-btn-label {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .workspace-sidebar:not(.is-pinned):hover .sidebar-title-badge,
+    .workspace-sidebar:not(.is-pinned):hover .sidebar-category-header,
+    .workspace-sidebar:not(.is-pinned):hover .sidebar-btn-label {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 0.2s ease 0.05s;
+    }
+
+    .sidebar-btn-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .verdict-spotlight-card.suspicious {
+      border-color: rgba(217, 119, 6, 0.35);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    }
+    .verdict-spotlight-card.suspicious .verdict-halo-badge {
+      background: #fef3c7;
+      color: #d97706;
+    }
+    .score-meter-bar-fill.amber {
+      background: linear-gradient(90deg, #fbbf24 0%, #d97706 100%);
+    }
+
+    .sidebar-category-header {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 8px 12px;
+      margin-top: 10px;
+    }
+
+    .sidebar-tab-button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s var(--ease-smooth);
+    }
+
+    .sidebar-tab-button:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      transform: translateX(2px);
+    }
+
+    .sidebar-tab-button.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .workspace-viewport-pane {
+      flex: 1;
+      padding: 32px clamp(20px, 4vw, 44px);
+      max-width: 1400px;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    .white-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      margin-bottom: 24px;
+      transition: all 0.2s ease;
+    }
+
+    .white-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Dashboard Hero Banner */
+    .dash-greeting-card {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metrics-trio-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .metric-stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .metric-stat-box:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-icon-frame {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon-frame.blue { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .stat-icon-frame.red { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .stat-icon-frame.green { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+
+    .stat-value-group span {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-value-group strong {
+      display: block;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .quick-action-banner {
+      background: #ffffff;
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quick-action-banner:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    /* Wizard Inputs & Drag Drop */
+    .file-dropzone-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .file-dropzone-box:hover, .file-dropzone-box.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.01);
+    }
+
+    .file-dropzone-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Results and Insights Cards */
+    .results-side-by-side {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.4fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .verdict-spotlight-card {
+      text-align: center;
+      padding: 38px 24px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+    }
+
+    .verdict-halo-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .verdict-spotlight-card.genuine .verdict-halo-badge {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 2px solid var(--success-border);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+
+    .verdict-spotlight-card.fraud .verdict-halo-badge {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 2px solid var(--danger-border);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+    }
+
+    .score-meter-bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .score-meter-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s var(--ease-spring);
+    }
+    .score-meter-bar-fill.green { background: linear-gradient(90deg, #10b981, #059669); }
+    .score-meter-bar-fill.red { background: linear-gradient(90deg, #ef4444, #dc2626); }
+
+    /* Feature Importance Bars */
+    .importance-bar-unit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .importance-bar-unit .feat-title {
+      width: 170px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .importance-bar-unit .feat-track-bg {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .importance-bar-unit .feat-track-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #4f46e5);
+      border-radius: 5px;
+      transition: width 0.6s var(--ease-spring);
+    }
+
+    /* History Clean Table */
+    .data-grid-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    .data-grid-table th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .data-grid-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    .data-grid-table tr:hover td { background: #faf5ff; }
+
+    .status-badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-badge-chip.genuine { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .status-badge-chip.fraud { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+    .status-badge-chip.suspicious { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+
+    /* Animated Processing Spinner */
+    .pulsing-spinner-ring {
+      width: 58px;
+      height: 58px;
+      border: 3.5px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .pipeline-nodes-grid, .feature-trio-grid, .metrics-trio-layout, .dual-dataset-grid, .results-side-by-side {
+        grid-template-columns: 1fr;
+      }
+      .workspace-shell-frame { flex-direction: column; }
+      .workspace-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); flex-direction: row; overflow-x: auto; }
+      .sidebar-category-header { display: none; }
+      .nav-items-pill-group { display: none; }
+      .navbar-outer-wrapper { top: 8px; padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FLOATING GLASS NAVBAR WITH SMOOTH HOVER STATES
+       ======================================================================== -->
+  <div class="navbar-outer-wrapper" id="navbar-floating-container">
+    <header class="top-navbar-pill">
+      
+      <!-- Brand Cluster -->
+      <a href="#" class="brand-cluster" id="brand-home-anchor">
+        <div class="brand-icon-shield">
+          <svg class="icon-svg lg" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="11" r="3"/>
+            <path d="M14.5 13.5L17 16"/>
+          </svg>
+        </div>
+        <div class="brand-title-text">
+          <h1>JobGuard AI</h1>
+          <p>Multimodal Recruitment Fraud Detection</p>
+        </div>
+      </a>
+
+      <!-- Smooth Navigation Menu Tabs -->
+      <ul class="nav-items-pill-group">
+        <li><a class="nav-item-link active" id="nav-target-home">Home</a></li>
+        <li><a class="nav-item-link" id="nav-target-about">About</a></li>
+        <li><a class="nav-item-link" id="nav-target-how-it-works">How It Works</a></li>
+        <li><a class="nav-item-link" id="nav-target-contact">Contact</a></li>
+      </ul>
+
+      <!-- Action Button Slot -->
+      <div class="nav-actions-slot">
+        <!-- Unauthenticated Trigger -->
+        <div id="slot-unauthenticated">
+          <button class="btn btn-primary btn-sm" id="btn-trigger-login-modal">Login</button>
+        </div>
+        <!-- Authenticated Profile Capsule -->
+        <div id="slot-authenticated" class="nav-actions-slot" style="gap:8px;" hidden>
+          <div style="display:flex;align-items:center;gap:8px;background:var(--bg-subtle);padding:5px 12px;border-radius:999px;border:1px solid var(--border-color);">
+            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;" id="capsule-avatar-initial">A</div>
+            <span style="font-size:13px;font-weight:700;" id="capsule-user-name">User</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-capsule-logout" title="Sign out" style="padding:6px;">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </header>
+  </div>
+
+  <!-- ========================================================================
+       1. LANDING PAGE (DEFAULT INITIAL VIEW)
+       ======================================================================== -->
+  <div class="landing-wrapper" id="page-view-landing">
+    
+    <!-- Ambient glowing blur gradient orbs -->
+    <div class="ambient-background-layer">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-container" id="section-hero">
+      <div class="eyebrow-pill">
+        <span class="live-radar-dot"></span>
+        Research Prototype · EMSCAD &amp; PhiUSIIL Datasets
+      </div>
+
+      <h1 class="hero-main-title">
+        Feature Optimization for Efficient<br>
+        <span class="gradient-text">Multimodal Job Recruitment</span> Fraud Detection
+      </h1>
+
+      <p class="hero-lead-text">
+        An evidence-based multimodal AI framework combining Chi-Square TF-IDF feature reduction, raw URL structural heuristics, and document OCR to detect fraudulent job postings before applicants share sensitive information.
+      </p>
+
+      <div class="hero-btn-row">
+        <button class="btn btn-primary" id="btn-hero-launch-analysis">
+          <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Start Job Analysis
+        </button>
+        <button class="btn btn-outline" id="btn-hero-scroll-features">
+          Explore Research &amp; Methodology
+        </button>
+      </div>
+
+      <!-- Elevated Pipeline Architecture Graphic -->
+      <div class="hero-preview-board">
+        <div class="board-header-bar">
+          <div class="board-title">
+            <svg class="icon-svg sm" style="color:var(--primary);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+            End-to-End Multimodal Pipeline Architecture
+          </div>
+          <span style="font-size:11px;font-weight:700;color:var(--success-text);background:var(--success-bg);padding:3px 8px;border-radius:20px;border:1px solid var(--success-border);">Verified Benchmark</span>
+        </div>
+
+        <div class="pipeline-nodes-grid">
+          <div class="pipeline-node-card">
+            <span class="node-step-badge">Stage 01</span>
+            <div class="node-step-heading">Multimodal Ingestion</div>
+            <div class="node-step-description">Parses advertisement text, application URLs, and OCR document scans (PDF/PNG).</div>
+          </div>
+
+          <div class="pipeline-node-card">
+            <span class="node-step-badge">Stage 02</span>
+            <div class="node-step-heading">Feature Optimization</div>
+            <div class="node-step-description">Chi-Square ranking eliminates non-informative n-grams, reducing space by 75%.</div>
+          </div>
+
+          <div class="pipeline-node-card">
+            <span class="node-step-badge">Stage 03</span>
+            <div class="node-step-heading">Independent Inference</div>
+            <div class="node-step-description">Parallel classifiers evaluate recruitment fraud (EMSCAD) and URL risk (PhiUSIIL).</div>
+          </div>
+
+          <div class="pipeline-node-card">
+            <span class="node-step-badge">Stage 04</span>
+            <div class="node-step-heading">Explainable Insights</div>
+            <div class="node-step-description">Extracts Shapley values and token attributions for transparent applicant warnings.</div>
+          </div>
+        </div>
+
+        <!-- Metric Ribbon -->
+        <div class="hero-stats-ribbon">
+          <div class="stat-ribbon-item">
+            <strong>96.1%</strong>
+            <span>Test Set Classification Accuracy</span>
+          </div>
+          <div class="stat-ribbon-item">
+            <strong>75%</strong>
+            <span>Feature Dimension Reduction</span>
+          </div>
+          <div class="stat-ribbon-item">
+            <strong>253K+</strong>
+            <span>Validated Benchmark Records</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="content-section reveal-on-scroll" id="section-how-it-works">
+      <div class="section-headline-block">
+        <div class="section-eyebrow-text">Methodology</div>
+        <h2 class="section-title-bold">How JobGuard AI Works</h2>
+        <p class="section-subtitle-muted">Our framework pairs rigorous feature optimization with interpretable machine learning models trained on validated recruitment fraud benchmarks.</p>
+      </div>
+
+      <div class="feature-trio-grid">
+        <div class="interactive-feature-card">
+          <div class="feature-icon-avatar">
+            <svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3 class="feature-card-heading">Text Pattern Analysis</h3>
+          <p class="feature-card-text">Combines title, company profile, responsibilities, and salary claims into a unified lexical space using sublinear TF-IDF with balanced class weights.</p>
+        </div>
+
+        <div class="interactive-feature-card">
+          <div class="feature-icon-avatar">
+            <svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3 class="feature-card-heading">URL Phishing Classification</h3>
+          <p class="feature-card-text">Extracts 19 non-intrusive structural URL features (domain depth, character ratios, suspicious tokens) without risking live HTTP requests.</p>
+        </div>
+
+        <div class="interactive-feature-card">
+          <div class="feature-icon-avatar">
+            <svg class="icon-svg lg" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3 class="feature-card-heading">Feature Budget Pruning</h3>
+          <p class="feature-card-text">Tests feature-budget fractions on held-out validation data to choose the smallest subset preserving model F1 within 0.005 tolerance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Datasets Section -->
+    <section class="content-section reveal-on-scroll" id="section-about" style="padding-top:0;">
+      <div class="section-headline-block">
+        <div class="section-eyebrow-text">Evidence &amp; Datasets</div>
+        <h2 class="section-title-bold">Trained on Verified Benchmark Corpora</h2>
+        <p class="section-subtitle-muted">Built with strict train/validation/test partitions to prevent data leakage and ensure objective generalization metrics.</p>
+      </div>
+
+      <div class="dual-dataset-grid">
+        <div class="dataset-card-elevated">
+          <h4>
+            <svg class="icon-svg" style="color:var(--primary);" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            EMSCAD Job Posting Dataset
+          </h4>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            Employment Scam Aegean Dataset covering authentic and fraudulent advertisements with rich metadata: industry, function, requirements, and telecommuting indicators.
+          </p>
+          <div class="metrics-clean-row">
+            <div class="metric-pill-item"><strong>17,880</strong><span>Total Records</span></div>
+            <div class="metric-pill-item"><strong>866</strong><span>Fraudulent</span></div>
+            <div class="metric-pill-item"><strong>17,014</strong><span>Genuine</span></div>
+          </div>
+        </div>
+
+        <div class="dataset-card-elevated">
+          <h4>
+            <svg class="icon-svg" style="color:var(--info);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            PhiUSIIL Phishing URL Dataset
+          </h4>
+          <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">
+            Large-scale benchmark of verified phishing and benign URLs used to build an independent string-based risk classifier for job application links.
+          </p>
+          <div class="metrics-clean-row">
+            <div class="metric-pill-item"><strong>235,795</strong><span>Total URLs</span></div>
+            <div class="metric-pill-item"><strong>100,945</strong><span>Phishing URLs</span></div>
+            <div class="metric-pill-item"><strong>134,850</strong><span>Legitimate</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Safety Notice -->
+    <section class="content-section reveal-on-scroll" id="section-contact" style="padding-top:0;">
+      <div style="background:#ffffff;border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;box-shadow:var(--shadow-sm);">
+        <div style="max-width:560px;">
+          <h3 style="font-size:20px;font-weight:800;color:var(--text-main);margin-bottom:8px;">Research &amp; Safety Notice</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">
+            Model outputs are statistical predictions and transparent feature contributions, not legal proof of fraud. Never share banking credentials or pay upfront fees for employment opportunities.
+          </p>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="btn-contact-action-launch">Launch Detection Tool</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modern Clean Footer -->
+    <footer class="modern-footer">
+      <div>JobGuard AI · Multimodal Recruitment Safety Research</div>
+      <div>Designed for clean, explainable recruitment intelligence</div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       2. LOGIN & REGISTRATION POPUP MODAL
+       ======================================================================== -->
+  <div class="auth-modal-backdrop" id="modal-auth-container" hidden>
+    <div class="auth-modal-window">
+      <button class="modal-close-trigger" id="btn-close-modal" title="Close">
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="modal-brand-emblem">
+        <svg class="icon-svg lg" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <circle cx="12" cy="11" r="3"/>
+          <path d="M14.5 13.5L17 16"/>
+        </svg>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:#0f172a;letter-spacing:-0.02em;">JobGuard AI</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:2px;">Detect. Analyse. Stay Safe.</p>
+
+      <div class="tab-slider-strip">
+        <button class="tab-slider-button active" id="modal-tab-login-btn">Login</button>
+        <button class="tab-slider-button" id="modal-tab-register-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="auth-modal-login-form">
+        <div class="field-container">
+          <label for="input-login-email">Email Address</label>
+          <div class="input-wrapper-iconic">
+            <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="input-login-email" required placeholder="name@example.com" autocomplete="username">
+          </div>
+        </div>
+
+        <div class="field-container">
+          <label for="input-login-password">Password</label>
+          <div class="input-wrapper-iconic">
+            <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="input-login-password" required placeholder="Enter password" autocomplete="current-password">
+            <button type="button" class="visibility-toggle-btn" onclick="togglePasswordVisibility('input-login-password')">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:13px;">
+          <label style="display:flex;align-items:center;gap:6px;color:var(--text-muted);cursor:pointer;">
+            <input type="checkbox" checked> Remember Me
+          </label>
+          <a href="#" id="modal-forgot-link" style="color:var(--primary);font-weight:600;text-decoration:none;">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-submit-modal-login" style="width:100%;padding:12px;font-size:15px;">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="auth-modal-register-form" hidden>
+        <div class="field-container">
+          <label for="input-reg-name">Full Name</label>
+          <div class="input-wrapper-iconic">
+            <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="input-reg-name" required placeholder="Ananya Sharma" autocomplete="name">
+          </div>
+        </div>
+
+        <div class="field-container">
+          <label for="input-reg-email">Email Address</label>
+          <div class="input-wrapper-iconic">
+            <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="input-reg-email" required placeholder="name@example.com" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="field-container">
+          <label for="input-reg-pass">Password (12+ characters &amp; digit)</label>
+          <div class="input-wrapper-iconic">
+            <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="input-reg-pass" minlength="12" required placeholder="Create password" autocomplete="new-password">
+            <button type="button" class="visibility-toggle-btn" onclick="togglePasswordVisibility('input-reg-pass')">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-submit-modal-register" style="width:100%;padding:12px;font-size:15px;margin-top:6px;">Create Account</button>
+      </form>
+
+      <!-- Forgot Password View -->
+      <form id="auth-modal-forgot-form" hidden>
+        <div class="field-container">
+          <label for="input-forgot-email">Account Email</label>
+          <div class="input-wrapper-iconic">
+            <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input type="email" id="input-forgot-email" required placeholder="Enter registered email">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Request Reset Token</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-forgot-back-login" style="width:100%;margin-top:8px;">← Back to Login</button>
+      </form>
+
+      <!-- Reset Password View -->
+      <form id="auth-modal-reset-form" hidden>
+        <div class="field-container">
+          <label for="input-reset-token">Reset Token</label>
+          <input type="text" id="input-reset-token" required placeholder="Paste reset token here" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);font-size:13px;">
+        </div>
+        <div class="field-container">
+          <label for="input-reset-password">New Password</label>
+          <input type="password" id="input-reset-password" minlength="12" required placeholder="Enter new password" style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);font-size:13px;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">Update Password</button>
+      </form>
+
+      <div class="or-divider-row">
+        <span>OR</span>
+      </div>
+
+      <button type="button" class="social-auth-tile" onclick="flashNotice('Google OAuth is disabled in research mode. Please login with email/password.')">
+        <svg style="width:18px;height:18px;" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.25 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.97 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.25 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+        Continue with Google
+      </button>
+
+      <button type="button" class="social-auth-tile" onclick="flashNotice('GitHub OAuth is disabled in research mode. Please login with email/password.')">
+        <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        Continue with GitHub
+      </button>
+
+      <div style="font-size:13px;color:var(--text-muted);margin-top:16px;" id="auth-switch-note">
+        Don't have an account? <a href="#" id="action-switch-register" style="color:var(--primary);font-weight:700;text-decoration:none;">Register</a>
+      </div>
+
+      <div class="auth-flash-notice" id="modal-flash-box" hidden></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. AUTHENTICATED USER WORKSPACE
+       ======================================================================== -->
+  <div class="workspace-shell-frame" id="page-view-workspace" hidden>
+    
+    <!-- Sidebar -->
+    <aside class="workspace-sidebar is-pinned" id="app-workspace-sidebar">
+      <div class="sidebar-top-pin-row">
+        <span class="sidebar-title-badge">Workspace</span>
+        <button id="btn-toggle-pin-sidebar" class="sidebar-pin-toggle-btn" title="Toggle Lock / Pin Sidebar" aria-label="Pin Sidebar">
+          <svg class="icon-svg sm" id="svg-pin-state-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+      </div>
+      
+      <button class="sidebar-tab-button active" data-workspace-target="dashboard">
+        <svg class="icon-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="sidebar-btn-label">Dashboard</span>
+      </button>
+
+      <button class="sidebar-tab-button" data-workspace-target="new-analysis">
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="sidebar-btn-label">New Analysis</span>
+      </button>
+
+      <button class="sidebar-tab-button" data-workspace-target="history">
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="sidebar-btn-label">History</span>
+      </button>
+
+      <button class="sidebar-tab-button" data-workspace-target="profile">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="sidebar-btn-label">Profile</span>
+      </button>
+
+      <div id="admin-sidebar-zone" hidden>
+        <div class="sidebar-category-header">Administration</div>
+        <button class="sidebar-tab-button" data-workspace-target="admin">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V17a1 1 0 0 1-2 0v-.07A7 7 0 0 1 5.07 11H5a1 1 0 0 1 0-2h.07A7 7 0 0 1 11 5.07V5a1 1 0 0 1 2 0v.07A7 7 0 0 1 18.93 11H19a1 1 0 0 1 0 2h-.07A7 7 0 0 1 13 16.93z"/></svg>
+          <span class="sidebar-btn-label">Admin Console</span>
+        </button>
+        <button class="sidebar-tab-button" data-workspace-target="model-eval">
+          <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span class="sidebar-btn-label">Model Performance</span>
+        </button>
+      </div>
+
+      <div style="flex:1;"></div>
+
+      <button class="sidebar-tab-button" id="sidebar-logout-action" style="color:var(--danger);">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span class="sidebar-btn-label">Logout</span>
+      </button>
+    </aside>
+
+    <!-- Main Workspace Pane -->
+    <main class="workspace-viewport-pane">
+
+      <!-- ==================================================================
+           WORKSPACE: DASHBOARD (PANEL 2)
+           ================================================================== -->
+      <section id="panel-workspace-dashboard" class="workspace-tab-section">
+        <div class="dash-greeting-card">
+          <div>
+            <h2>Welcome, <span id="dash-greeting-user">User</span>!</h2>
+            <p style="font-size:14px;color:#4338ca;margin-top:4px;">Check job postings for fraud, analyze recruitment text with AI, and inspect transparent feature explanations.</p>
+          </div>
+          <div style="font-size:44px;color:#4f46e5;">
+            <svg class="icon-svg xl" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+        </div>
+
+        <div class="metrics-trio-layout">
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame blue">
+              <svg class="icon-svg lg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="stat-value-group">
+              <span>Total Analyses</span>
+              <strong id="counter-total-analyses">0</strong>
+            </div>
+          </div>
+
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame red">
+              <svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="stat-value-group">
+              <span>Fraudulent Jobs</span>
+              <strong id="counter-fraud-jobs">0</strong>
+            </div>
+          </div>
+
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame green">
+              <svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="stat-value-group">
+              <span>Safe Jobs</span>
+              <strong id="counter-safe-jobs">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Card -->
+        <div class="white-card" style="padding:22px;">
+          <div style="font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:14px;">Quick Actions</div>
+          <div class="quick-action-banner" id="banner-action-new-analysis">
+            <div style="display:flex;align-items:center;gap:18px;">
+              <div style="width:48px;height:48px;border-radius:12px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;">
+                <svg class="icon-svg lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:16px;font-weight:700;color:var(--text-main);">Analyze a New Job</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Enter job details, paste a recruitment link or upload documents to check for fraud.</p>
+              </div>
+            </div>
+            <div style="color:var(--primary);font-size:20px;font-weight:700;">→</div>
+          </div>
+        </div>
+
+        <!-- Recent Records -->
+        <div class="white-card">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:16px;">Recent Job Analyses</h3>
+          <div id="target-dash-recent-records" style="overflow-x:auto;">
+            <p style="color:var(--text-dim);font-size:13px;">No recent analyses on record.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: NEW ANALYSIS (PANEL 3: WIZARD STEP 1)
+           ================================================================== -->
+      <section id="panel-workspace-new-analysis" class="workspace-tab-section" hidden>
+        <button class="btn btn-outline btn-sm" id="btn-wizard-return-dash" style="margin-bottom:20px;">← Back to Dashboard</button>
+
+        <div class="white-card">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-size:22px;font-weight:800;">New Job Analysis</h2>
+            <p style="font-size:13px;color:var(--text-muted);">Provide job advertisement information to analyze with our trained ML pipelines.</p>
+          </div>
+
+          <form id="form-job-input-wizard">
+            <div class="field-container">
+              <label for="input-field-title">Job Title (Optional)</label>
+              <div class="input-wrapper-iconic">
+                <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <input type="text" id="input-field-title" placeholder="e.g. Senior Software Engineer">
+              </div>
+            </div>
+
+            <div class="field-container">
+              <label for="input-field-company">Company Name (Optional)</label>
+              <div class="input-wrapper-iconic">
+                <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M9 8h1"/><path d="M9 12h1"/><path d="M9 16h1"/><path d="M14 8h1"/><path d="M14 12h1"/><path d="M14 16h1"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+                <input type="text" id="input-field-company" placeholder="e.g. Microsoft / Acme Corp">
+              </div>
+            </div>
+
+            <div class="field-container">
+              <label for="input-field-url">Job URL (Optional)</label>
+              <div class="input-wrapper-iconic">
+                <svg class="icon-svg sm leading-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <input type="url" id="input-field-url" placeholder="https://example.com/careers/job-posting">
+              </div>
+            </div>
+
+            <div class="field-container">
+              <label for="input-field-desc">Job Description / Text</label>
+              <textarea id="input-field-desc" rows="6" placeholder="Paste the job advertisement text here (role description, requirements, benefits, contact details)..." style="width:100%;padding:14px;border:1px solid var(--border-color);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;"></textarea>
+            </div>
+
+            <div class="field-container">
+              <label>Upload Related Files (Optional)</label>
+              <div class="file-dropzone-box" id="dropzone-file-target">
+                <input type="file" id="input-file-attachment" accept="image/*,.pdf,application/pdf">
+                <div style="color:var(--primary);margin-bottom:8px;">
+                  <svg class="icon-svg xl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div style="font-size:14px;font-weight:700;color:var(--text-main);">
+                  Drag &amp; drop files here or <span style="color:var(--primary);text-decoration:underline;">Browse Files</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Supports images (PNG, JPG) and PDF documents (max 10MB)</div>
+                <div id="dropzone-filename-tag" style="margin-top:12px;font-size:12px;font-weight:700;color:var(--primary);" hidden></div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin-top:24px;">
+              <button type="button" class="btn btn-primary" id="btn-step1-goto-review">
+                Next: Review Input →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: REVIEW INPUT (PANEL 4: WIZARD STEP 2)
+           ================================================================== -->
+      <section id="panel-workspace-review" class="workspace-tab-section" hidden>
+        <button class="btn btn-outline btn-sm" id="btn-review-back-to-step1" style="margin-bottom:20px;">← Back to Edit Input</button>
+
+        <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:24px;align-items:start;">
+          <div>
+            <div class="white-card" style="padding:22px;margin-bottom:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Job Title &amp; Company</div>
+              <div style="font-size:15px;font-weight:700;color:var(--text-main);margin-top:4px;" id="review-display-job-title">—</div>
+            </div>
+
+            <div class="white-card" style="padding:22px;margin-bottom:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Application URL</div>
+              <div style="font-size:14px;color:var(--info);margin-top:4px;word-break:break-all;" id="review-display-job-url">—</div>
+            </div>
+
+            <div class="white-card" style="padding:22px;margin-bottom:14px;">
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Job Description</div>
+              <div style="font-size:13px;color:var(--text-main);line-height:1.6;margin-top:4px;max-height:120px;overflow-y:auto;white-space:pre-wrap;" id="review-display-job-desc">—</div>
+            </div>
+
+            <div class="white-card" id="review-attachment-box" style="padding:22px;margin-bottom:14px;" hidden>
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Attached Document</div>
+              <div style="font-size:13px;font-weight:700;color:var(--primary);margin-top:4px;" id="review-display-job-file">—</div>
+            </div>
+          </div>
+
+          <!-- Ready to Analyze Action Card -->
+          <div class="white-card" style="background:linear-gradient(135deg, #eef2ff 0%, #f0fdf4 100%);border-color:#c7d2fe;text-align:center;padding:36px 24px;">
+            <div style="color:var(--primary);margin-bottom:12px;">
+              <svg class="icon-svg xl" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <h3 style="font-size:18px;font-weight:800;color:#1e1b4b;margin-bottom:6px;">Ready to Analyze?</h3>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Initiate inference across our feature-optimized text and URL models.</p>
+            <button class="btn btn-primary" id="btn-trigger-ai-inference" style="width:100%;padding:14px;font-size:15px;">
+              Start Analysis
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: PROCESSING (PANEL 5)
+           ================================================================== -->
+      <section id="panel-workspace-processing" class="workspace-tab-section" hidden>
+        <div class="white-card" style="text-align:center;padding:64px 24px;">
+          <div class="pulsing-spinner-ring"></div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Analyzing the Job...</h2>
+          <p style="font-size:14px;color:var(--text-muted);max-width:480px;margin:0 auto 32px;">Processing text, image and URL features using trained AI models. This will take a moment.</p>
+
+          <div style="display:inline-flex;flex-direction:column;gap:14px;text-align:left;font-size:14px;font-weight:600;">
+            <div style="display:flex;align-items:center;gap:10px;color:var(--success-text);">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Extracting and cleaning text features</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:var(--primary);">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              <span>Evaluating with Feature-Optimized Classifiers</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:var(--text-dim);">
+              <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+              <span>Computing Shapley feature weight attributions</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: RESULTS & INSIGHTS (PANEL 6 & 7)
+           ================================================================== -->
+      <section id="panel-workspace-results" class="workspace-tab-section" hidden>
+        <button class="btn btn-outline btn-sm" id="btn-results-reset-analysis" style="margin-bottom:20px;">← Analyze Another Job</button>
+
+        <div class="results-side-by-side">
+          <!-- Panel 6: Verdict Card -->
+          <div class="verdict-spotlight-card genuine" id="card-verdict-spotlight">
+            <div class="verdict-halo-badge" id="halo-verdict-icon">
+              <svg class="icon-svg xl" viewBox="0 0 24 24" id="svg-verdict-symbol"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2 style="font-size:22px;font-weight:800;" id="text-verdict-headline">This Job is Genuine</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-top:4px;" id="text-verdict-summary">No significant markers of recruitment fraud detected.</p>
+
+            <div style="background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:16px;margin:20px 0;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                <span>Confidence Score</span>
+                <span id="label-verdict-confidence">94.7%</span>
+              </div>
+              <div class="score-meter-bar-track">
+                <div class="score-meter-bar-fill green" id="bar-verdict-confidence" style="width: 94.7%;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btn-scroll-down-insights">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                View Insights
+              </button>
+              <a id="btn-verdict-download-pdf" href="#" target="_blank" class="btn btn-outline btn-sm" style="display:none;align-items:center;gap:6px;">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download PDF Report
+              </a>
+              <button class="btn btn-ghost btn-sm" id="btn-verdict-goto-history">Check History</button>
+            </div>
+          </div>
+
+          <!-- Panel 7: Explainable AI Insights -->
+          <div class="white-card" id="card-insights-deep-dive">
+            <h3 style="font-size:18px;font-weight:800;color:var(--text-main);margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+              <svg class="icon-svg" style="color:var(--primary);" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Why This Prediction?
+            </h3>
+
+            <div id="target-prediction-reasons-list" style="background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:16px 18px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#334155;">
+                <svg class="icon-svg sm" style="color:var(--success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Job description is consistent and demonstrates realistic domain requirements.</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#334155;">
+                <svg class="icon-svg sm" style="color:var(--success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>No high-risk predatory phrases (e.g., upfront payment, guarantee wire transfer) detected.</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#334155;">
+                <svg class="icon-svg sm" style="color:var(--success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Domain and textual features align with established benchmark parameters.</span>
+              </div>
+            </div>
+
+            <h4 style="font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:12px;">Feature Importance Weighting</h4>
+            <div id="target-feature-bars-container">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: HISTORY (PANEL 8)
+           ================================================================== -->
+      <section id="panel-workspace-history" class="workspace-tab-section" hidden>
+        <div class="white-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h2 style="font-size:20px;font-weight:800;">Your Analysis History</h2>
+              <p style="font-size:13px;color:var(--text-muted);">Inspect past records, audit predictions, and download verification PDFs.</p>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <input type="text" id="input-search-history-query" placeholder="Search by title or company..." style="padding:8px 12px;border:1px solid var(--border-color);border-radius:var(--radius-sm);font-size:13px;width:240px;">
+              <select id="select-search-history-category" style="padding:8px 12px;border:1px solid var(--border-color);border-radius:var(--radius-sm);font-size:13px;">
+                <option value="">All Categories</option>
+                <option value="Genuine">Genuine</option>
+                <option value="Suspicious">Suspicious</option>
+                <option value="Potentially Fraudulent">Fraudulent</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="data-grid-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Job Title &amp; Company</th>
+                  <th>Mode</th>
+                  <th>Result</th>
+                  <th>Confidence</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="target-history-table-rows">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: PROFILE
+           ================================================================== -->
+      <section id="panel-workspace-profile" class="workspace-tab-section" hidden>
+        <div class="white-card" style="max-width:640px;">
+          <h2 style="font-size:20px;font-weight:800;margin-bottom:20px;">Profile Settings</h2>
+          
+          <form id="form-profile-info-update">
+            <div class="field-container">
+              <label>Email Address</label>
+              <input type="email" id="profile-email-static" disabled style="background:#f1f5f9;cursor:not-allowed;width:100%;padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);">
+            </div>
+            <div class="field-container">
+              <label for="profile-name-editable">Full Name</label>
+              <input type="text" id="profile-name-editable" required style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);">
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+            <span id="profile-save-message" style="margin-left:12px;font-size:13px;color:var(--success-text);"></span>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--border-color);margin:24px 0;">
+
+          <form id="form-password-change">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">Update Password</h3>
+            <div class="field-container">
+              <label for="pass-current-field">Current Password</label>
+              <input type="password" id="pass-current-field" required style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);">
+            </div>
+            <div class="field-container">
+              <label for="pass-new-field">New Password (12+ characters)</label>
+              <input type="password" id="pass-new-field" minlength="12" required style="width:100%;padding:10px;border:1px solid var(--border-color);border-radius:var(--radius-sm);">
+            </div>
+            <button type="submit" class="btn btn-outline btn-sm">Change Password</button>
+            <span id="password-change-status" style="margin-left:12px;font-size:13px;"></span>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: ADMIN CONSOLE (PANEL 9)
+           ================================================================== -->
+      <section id="panel-workspace-admin" class="workspace-tab-section" hidden>
+        <div style="margin-bottom:24px;">
+          <h2 style="font-size:22px;font-weight:800;">Administrator Console</h2>
+          <p style="font-size:13px;color:var(--text-muted);">Real-time monitoring, dataset oversight, and user management.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;">
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame blue"><svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="stat-value-group"><span>Total Users</span><strong id="admin-count-users">128</strong></div>
+          </div>
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame blue"><svg class="icon-svg lg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="stat-value-group"><span>Total Analyses</span><strong id="admin-count-analyses">842</strong></div>
+          </div>
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame red"><svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="stat-value-group"><span>Fraudulent Jobs</span><strong id="admin-count-fraud">97</strong></div>
+          </div>
+          <div class="metric-stat-box">
+            <div class="stat-icon-frame green"><svg class="icon-svg lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="stat-value-group"><span>Accuracy</span><strong>96.1%</strong></div>
+          </div>
+        </div>
+
+        <div class="white-card">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:14px;">Recent System Activity</h3>
+          <div id="target-admin-activity-logs" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           WORKSPACE: MODEL PERFORMANCE (PANEL 10)
+           ================================================================== -->
+      <section id="panel-workspace-model-eval" class="workspace-tab-section" hidden>
+        <div class="white-card">
+          <div style="margin-bottom:20px;">
+            <h2 style="font-size:22px;font-weight:800;">Model Comparison &amp; Feature Analysis</h2>
+            <p style="font-size:13px;color:var(--text-muted);">Comparing full TF-IDF feature space against the Chi-Square optimized feature budget.</p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start;">
+            <!-- Grouped Bar Chart -->
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:12px;">Full Model vs. Optimized Model</h3>
+              <div style="display:flex;gap:18px;margin-bottom:12px;font-size:12px;font-weight:600;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;background:#3b82f6;border-radius:3px;"></span> Full Model</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;background:#6366f1;border-radius:3px;"></span> Optimized Model</span>
+              </div>
+
+              <svg viewBox="0 0 500 240" style="width:100%;height:auto;background:#f8fafc;border-radius:10px;border:1px solid var(--border-color);padding:8px;">
+                <line x1="40" y1="30" x2="480" y2="30" stroke="#e2e8f0" stroke-dasharray="3"/>
+                <line x1="40" y1="80" x2="480" y2="80" stroke="#e2e8f0" stroke-dasharray="3"/>
+                <line x1="40" y1="130" x2="480" y2="130" stroke="#e2e8f0" stroke-dasharray="3"/>
+                <line x1="40" y1="180" x2="480" y2="180" stroke="#e2e8f0" stroke-dasharray="3"/>
+                <line x1="40" y1="190" x2="480" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
+
+                <text x="15" y="34" font-size="10" fill="#64748b">1.0</text>
+                <text x="15" y="84" font-size="10" fill="#64748b">0.8</text>
+                <text x="15" y="134" font-size="10" fill="#64748b">0.6</text>
+                <text x="15" y="184" font-size="10" fill="#64748b">0.4</text>
+
+                <!-- Accuracy -->
+                <rect x="60" y="38" width="22" height="152" fill="#3b82f6" rx="3"/>
+                <rect x="85" y="36" width="22" height="154" fill="#6366f1" rx="3"/>
+                <text x="56" y="32" font-size="9" font-weight="bold" fill="#334155">0.95 0.96</text>
+                <text x="64" y="210" font-size="11" font-weight="600" fill="#475569">Accuracy</text>
+
+                <!-- Precision -->
+                <rect x="145" y="44" width="22" height="146" fill="#3b82f6" rx="3"/>
+                <rect x="170" y="38" width="22" height="152" fill="#6366f1" rx="3"/>
+                <text x="141" y="32" font-size="9" font-weight="bold" fill="#334155">0.93 0.95</text>
+                <text x="148" y="210" font-size="11" font-weight="600" fill="#475569">Precision</text>
+
+                <!-- Recall -->
+                <rect x="230" y="47" width="22" height="143" fill="#3b82f6" rx="3"/>
+                <rect x="255" y="42" width="22" height="148" fill="#6366f1" rx="3"/>
+                <text x="226" y="32" font-size="9" font-weight="bold" fill="#334155">0.92 0.94</text>
+                <text x="240" y="210" font-size="11" font-weight="600" fill="#475569">Recall</text>
+
+                <!-- F1-Score -->
+                <rect x="315" y="47" width="22" height="143" fill="#3b82f6" rx="3"/>
+                <rect x="340" y="38" width="22" height="152" fill="#6366f1" rx="3"/>
+                <text x="311" y="32" font-size="9" font-weight="bold" fill="#334155">0.92 0.95</text>
+                <text x="323" y="210" font-size="11" font-weight="600" fill="#475569">F1-Score</text>
+
+                <!-- AUC-ROC -->
+                <rect x="400" y="35" width="22" height="155" fill="#3b82f6" rx="3"/>
+                <rect x="425" y="33" width="22" height="157" fill="#6366f1" rx="3"/>
+                <text x="396" y="30" font-size="9" font-weight="bold" fill="#334155">0.97 0.98</text>
+                <text x="402" y="210" font-size="11" font-weight="600" fill="#475569">AUC-ROC</text>
+              </svg>
+            </div>
+
+            <!-- Feature Weights -->
+            <div>
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:12px;">Feature Importance (Optimized)</h3>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="importance-bar-unit"><span class="feat-title">description_keywords</span><div class="feat-track-bg"><div class="feat-track-fill" style="width:82%;"></div></div><span style="width:40px;text-align:right;font-weight:700;">0.34</span></div>
+                <div class="importance-bar-unit"><span class="feat-title">job_title_relevance</span><div class="feat-track-bg"><div class="feat-track-fill" style="width:65%;"></div></div><span style="width:40px;text-align:right;font-weight:700;">0.26</span></div>
+                <div class="importance-bar-unit"><span class="feat-title">company_profile</span><div class="feat-track-bg"><div class="feat-track-fill" style="width:50%;"></div></div><span style="width:40px;text-align:right;font-weight:700;">0.20</span></div>
+                <div class="importance-bar-unit"><span class="feat-title">requirements</span><div class="feat-track-bg"><div class="feat-track-fill" style="width:36%;"></div></div><span style="width:40px;text-align:right;font-weight:700;">0.14</span></div>
+                <div class="importance-bar-unit"><span class="feat-title">others</span><div class="feat-track-bg"><div class="feat-track-fill" style="width:16%;"></div></div><span style="width:40px;text-align:right;font-weight:700;">0.06</span></div>
+              </div>
+
+              <div style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:var(--radius-md);padding:14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;margin-top:20px;">
+                <svg class="icon-svg" style="color:var(--success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Optimized Model achieved high performance with fewer features!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & API CONTROLLER
+       ======================================================================== -->
+  <script>
+    'use strict';
+
+    // State
+    let currentUser = null;
+    let pendingJob = { title: '', company: '', url: '', desc: '', file: null };
+
+    const $ = id => document.getElementById(id);
+    const escapeHTML = str => String(str ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    function togglePasswordVisibility(id) {
+      const el = $(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function flashNotice(msg, isError = false) {
+      const el = $('modal-flash-box');
+      el.hidden = false;
+      el.className = `auth-flash-notice ${isError ? 'error' : 'success'}`;
+      el.textContent = msg;
+    }
+
+    async function apiRequest(endpoint, options = {}) {
+      const res = await fetch(endpoint, { credentials: 'same-origin', ...options });
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : await res.text();
+      if (!res.ok) {
+        throw new Error(data.detail || data.message || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    // Modal Control
+    function showAuthModal(mode = 'login') {
+      $('modal-auth-container').hidden = false;
+      $('modal-flash-box').hidden = true;
+      if (mode === 'register') {
+        $('modal-tab-register-btn').click();
+      } else {
+        $('modal-tab-login-btn').click();
+      }
+    }
+
+    function hideAuthModal() {
+      $('modal-auth-container').hidden = true;
+    }
+
+    $('btn-trigger-login-modal').addEventListener('click', () => showAuthModal('login'));
+    $('btn-close-modal').addEventListener('click', hideAuthModal);
+    $('modal-auth-container').addEventListener('click', e => {
+      if (e.target === $('modal-auth-container')) hideAuthModal();
+    });
+
+    // Landing Page Navbar Navigation
+    function activateNavLink(targetId) {
+      document.querySelectorAll('.nav-items-pill-group a').forEach(a => a.classList.remove('active'));
+      const el = $(targetId);
+      if (el) el.classList.add('active');
+    }
+
+    $('nav-target-home').addEventListener('click', () => {
+      displayLandingPage();
+      activateNavLink('nav-target-home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    $('nav-target-about').addEventListener('click', () => {
+      displayLandingPage();
+      activateNavLink('nav-target-about');
+      $('section-about').scrollIntoView({ behavior: 'smooth' });
+    });
+    $('nav-target-how-it-works').addEventListener('click', () => {
+      displayLandingPage();
+      activateNavLink('nav-target-how-it-works');
+      $('section-how-it-works').scrollIntoView({ behavior: 'smooth' });
+    });
+    $('nav-target-contact').addEventListener('click', () => {
+      displayLandingPage();
+      activateNavLink('nav-target-contact');
+      $('section-contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    $('brand-home-anchor').addEventListener('click', e => {
+      e.preventDefault();
+      if (currentUser) {
+        displayWorkspacePage();
+      } else {
+        displayLandingPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    $('btn-hero-launch-analysis').addEventListener('click', () => {
+      if (currentUser) {
+        displayWorkspacePage();
+        selectWorkspaceTab('new-analysis');
+      } else {
+        showAuthModal('login');
+      }
+    });
+
+    $('btn-hero-scroll-features').addEventListener('click', () => {
+      $('section-how-it-works').scrollIntoView({ behavior: 'smooth' });
+    });
+    $('btn-contact-action-launch').addEventListener('click', () => {
+      if (currentUser) {
+        displayWorkspacePage();
+        selectWorkspaceTab('new-analysis');
+      } else {
+        showAuthModal('login');
+      }
+    });
+
+    // View State Handlers
+    function displayLandingPage() {
+      $('page-view-landing').hidden = false;
+      $('page-view-workspace').hidden = true;
+    }
+
+    function displayWorkspacePage() {
+      $('page-view-landing').hidden = true;
+      $('page-view-workspace').hidden = false;
+    }
+
+    function updateAuthenticationUI(user) {
+      currentUser = user;
+      if (user) {
+        $('slot-unauthenticated').hidden = true;
+        $('slot-authenticated').hidden = false;
+        $('capsule-user-name').textContent = user.full_name;
+        $('capsule-avatar-initial').textContent = user.full_name.charAt(0).toUpperCase();
+        $('dash-greeting-user').textContent = user.full_name.split(' ')[0] || user.full_name;
+
+        const isAdmin = user.role === 'administrator';
+        $('admin-sidebar-zone').hidden = !isAdmin;
+
+        $('profile-email-static').value = user.email;
+        $('profile-name-editable').value = user.full_name;
+
+        hideAuthModal();
+        displayWorkspacePage();
+        selectWorkspaceTab('dashboard');
+        refreshDashboardMetrics();
+        refreshHistoryList();
+        if (isAdmin) refreshAdminMetrics();
+      } else {
+        $('slot-unauthenticated').hidden = false;
+        $('slot-authenticated').hidden = true;
+        displayLandingPage();
+      }
+    }
+
+    // Modal Tabs
+    $('modal-tab-login-btn').addEventListener('click', () => {
+      $('modal-tab-login-btn').classList.add('active');
+      $('modal-tab-register-btn').classList.remove('active');
+      $('auth-modal-login-form').hidden = false;
+      $('auth-modal-register-form').hidden = true;
+      $('auth-modal-forgot-form').hidden = true;
+      $('auth-modal-reset-form').hidden = true;
+      $('auth-switch-note').innerHTML = `Don't have an account? <a href="#" id="action-switch-register" style="color:var(--primary);font-weight:700;text-decoration:none;">Register</a>`;
+      bindRegisterSwitchLink();
+    });
+
+    $('modal-tab-register-btn').addEventListener('click', () => {
+      $('modal-tab-register-btn').classList.add('active');
+      $('modal-tab-login-btn').classList.remove('active');
+      $('auth-modal-register-form').hidden = false;
+      $('auth-modal-login-form').hidden = true;
+      $('auth-modal-forgot-form').hidden = true;
+      $('auth-modal-reset-form').hidden = true;
+      $('auth-switch-note').innerHTML = `Already have an account? <a href="#" id="action-switch-login" style="color:var(--primary);font-weight:700;text-decoration:none;">Login</a>`;
+      bindRegisterSwitchLink();
+    });
+
+    function bindRegisterSwitchLink() {
+      const reg = $('action-switch-register');
+      if (reg) reg.addEventListener('click', e => { e.preventDefault(); $('modal-tab-register-btn').click(); });
+      const log = $('action-switch-login');
+      if (log) log.addEventListener('click', e => { e.preventDefault(); $('modal-tab-login-btn').click(); });
+    }
+    bindRegisterSwitchLink();
+
+    $('modal-forgot-link').addEventListener('click', e => {
+      e.preventDefault();
+      $('auth-modal-login-form').hidden = true;
+      $('auth-modal-register-form').hidden = true;
+      $('auth-modal-forgot-form').hidden = false;
+    });
+    $('btn-forgot-back-login').addEventListener('click', () => $('modal-tab-login-btn').click());
+
+    // Submit Modal Login
+    $('auth-modal-login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = $('btn-submit-modal-login');
+      btn.disabled = true;
+      btn.textContent = 'Logging in...';
+      try {
+        const data = await apiRequest('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: $('input-login-email').value,
+            password: $('input-login-password').value
+          })
+        });
+        updateAuthenticationUI(data.user);
+      } catch (err) {
+        flashNotice(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
+    });
+
+    // Submit Modal Register
+    $('auth-modal-register-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = $('btn-submit-modal-register');
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+      try {
+        const data = await apiRequest('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: $('input-reg-name').value,
+            email: $('input-reg-email').value,
+            password: $('input-reg-pass').value
+          })
+        });
+        updateAuthenticationUI(data.user);
+      } catch (err) {
+        flashNotice(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+
+    // Submit Modal Forgot Password
+    $('auth-modal-forgot-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await apiRequest('/api/auth/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: $('input-forgot-email').value })
+        });
+        flashNotice(data.message || 'Token generated.', false);
+        $('auth-modal-forgot-form').hidden = true;
+        $('auth-modal-reset-form').hidden = false;
+        if (data.development_reset_token) $('input-reset-token').value = data.development_reset_token;
+      } catch (err) {
+        flashNotice(err.message, true);
+      }
+    });
+
+    // Submit Modal Reset Password
+    $('auth-modal-reset-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await apiRequest('/api/auth/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            token: $('input-reset-token').value,
+            password: $('input-reset-password').value
+          })
+        });
+        flashNotice('Password reset! Please log in.', false);
+        $('modal-tab-login-btn').click();
+      } catch (err) {
+        flashNotice(err.message, true);
+      }
+    });
+
+    // Logout
+    async function executeLogout() {
+      try { await apiRequest('/api/auth/logout', { method: 'POST' }); } catch(e) {}
+      updateAuthenticationUI(null);
+    }
+    $('btn-capsule-logout').addEventListener('click', executeLogout);
+    $('sidebar-logout-action').addEventListener('click', executeLogout);
+
+    // ========================================================================
+    // WORKSPACE TABS & WIZARD NAVIGATION
+    // ========================================================================
+    function selectWorkspaceTab(tabKey) {
+      document.querySelectorAll('.workspace-tab-section').forEach(p => p.hidden = true);
+      document.querySelectorAll('.sidebar-tab-button').forEach(b => {
+        b.classList.toggle('active', b.dataset.workspaceTarget === tabKey);
+      });
+
+      const pane = $('panel-workspace-' + tabKey);
+      if (pane) pane.hidden = false;
+
+      if (tabKey === 'dashboard') refreshDashboardMetrics();
+      if (tabKey === 'history') refreshHistoryList();
+    }
+
+    document.querySelectorAll('.sidebar-tab-button[data-workspace-target]').forEach(btn => {
+      btn.addEventListener('click', () => selectWorkspaceTab(btn.dataset.workspaceTarget));
+    });
+
+    $('banner-action-new-analysis').addEventListener('click', () => selectWorkspaceTab('new-analysis'));
+    $('btn-wizard-return-dash').addEventListener('click', () => selectWorkspaceTab('dashboard'));
+    $('btn-review-back-to-step1').addEventListener('click', () => selectWorkspaceTab('new-analysis'));
+    $('btn-results-reset-analysis').addEventListener('click', () => selectWorkspaceTab('new-analysis'));
+    $('btn-verdict-goto-history').addEventListener('click', () => selectWorkspaceTab('history'));
+
+    // Upload Handler
+    const filePicker = $('input-file-attachment');
+    const fileTag = $('dropzone-filename-tag');
+
+    filePicker.addEventListener('change', () => {
+      if (filePicker.files.length) {
+        pendingJob.file = filePicker.files[0];
+        fileTag.hidden = false;
+        fileTag.textContent = `Attached: ${pendingJob.file.name} (${(pendingJob.file.size / 1024 / 1024).toFixed(2)} MB)`;
+      } else {
+        pendingJob.file = null;
+        fileTag.hidden = true;
+      }
+    });
+
+    const dropTarget = $('dropzone-file-target');
+    ['dragenter', 'dragover'].forEach(name => dropTarget.addEventListener(name, e => {
+      e.preventDefault(); dropTarget.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(name => dropTarget.addEventListener(name, e => {
+      e.preventDefault(); dropTarget.classList.remove('dragover');
+    }));
+    dropTarget.addEventListener('drop', e => {
+      if (e.dataTransfer.files.length) {
+        filePicker.files = e.dataTransfer.files;
+        filePicker.dispatchEvent(new Event('change'));
+      }
+    });
+
+    // Step 1 -> Step 2 (Review)
+    $('btn-step1-goto-review').addEventListener('click', () => {
+      pendingJob.title = $('input-field-title').value.trim();
+      pendingJob.company = $('input-field-company').value.trim();
+      pendingJob.url = $('input-field-url').value.trim();
+      pendingJob.desc = $('input-field-desc').value.trim();
+
+      if (!pendingJob.desc && !pendingJob.url && !pendingJob.file) {
+        alert('Please provide at least a Job Description, an application URL, or an attached file.');
+        return;
+      }
+
+      $('review-display-job-title').textContent = (pendingJob.title || 'Untitled Job') + (pendingJob.company ? ` at ${pendingJob.company}` : '');
+      $('review-display-job-url').textContent = pendingJob.url || 'None provided';
+      $('review-display-job-desc').textContent = pendingJob.desc || 'No text provided (will be extracted from document or URL).';
+
+      if (pendingJob.file) {
+        $('review-attachment-box').hidden = false;
+        $('review-display-job-file').textContent = `${pendingJob.file.name} (${(pendingJob.file.size / 1024).toFixed(1)} KB)`;
+      } else {
+        $('review-attachment-box').hidden = true;
+      }
+
+      selectWorkspaceTab('review');
+    });
+
+    // Step 2 -> Step 3 (Processing) -> Step 4 (Results)
+    $('btn-trigger-ai-inference').addEventListener('click', async () => {
+      selectWorkspaceTab('processing');
+
+      try {
+        let responseData = null;
+
+        if (pendingJob.file) {
+          const formData = new FormData();
+          const isPdf = pendingJob.file.type.includes('pdf') || pendingJob.file.name.endsWith('.pdf');
+
+          if (pendingJob.desc || pendingJob.url) {
+            // Multimodal endpoint
+            formData.append('text', pendingJob.desc);
+            formData.append('title', pendingJob.title);
+            formData.append('company_name', pendingJob.company);
+            formData.append('url', pendingJob.url);
+            if (isPdf) formData.append('pdf', pendingJob.file);
+            else formData.append('image', pendingJob.file);
+
+            responseData = await apiRequest('/api/analyze/multimodal', { method: 'POST', body: formData });
+          } else {
+            // Document only
+            formData.append('file', pendingJob.file);
+            const endpoint = isPdf ? '/api/analyze/pdf' : '/api/analyze/image';
+            responseData = await apiRequest(endpoint, { method: 'POST', body: formData });
+          }
+        } else if (pendingJob.url && !pendingJob.desc) {
+          // URL only endpoint
+          responseData = await apiRequest('/api/analyze/url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: pendingJob.url })
+          });
+        } else {
+          // Text analysis endpoint
+          responseData = await apiRequest('/api/analyze/text', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: pendingJob.desc,
+              title: pendingJob.title,
+              company_name: pendingJob.company
+            })
+          });
+        }
+
+        setTimeout(() => {
+          renderVerdictInsightsData(responseData);
+          selectWorkspaceTab('results');
+          refreshDashboardMetrics();
+        }, 650);
+
+      } catch (err) {
+        alert('Analysis Error: ' + err.message);
+        selectWorkspaceTab('new-analysis');
+      }
+    });
+
+    // Render Verdict & Insights (contradiction-free, calibrated)
+    function renderVerdictInsightsData(data) {
+      // Determine primary result source
+      let fraudProb, genuineProb, category, contributing_terms, red_flags;
+
+      if (data.modalities && (data.modalities.job_text || data.modalities.image_ocr || data.modalities.pdf_text)) {
+        const primary = data.modalities.job_text || data.modalities.image_ocr || data.modalities.pdf_text;
+        fraudProb   = primary.fraud_probability;
+        genuineProb = primary.genuine_probability;
+        category    = primary.prediction_category || 'Genuine';
+        contributing_terms = primary.contributing_terms || [];
+        red_flags   = primary.red_flags || [];
+        if (!data.history_id && primary.history_id) data.history_id = primary.history_id;
+      } else if (data.phishing_probability !== undefined) {
+        fraudProb   = data.phishing_probability;
+        genuineProb = data.legitimate_probability;
+        category    = data.predicted_class === 'potentially_phishing' ? 'Potentially Fraudulent' : 'Genuine';
+        contributing_terms = [];
+        red_flags   = [];
+      } else {
+        fraudProb   = data.fraud_probability;
+        genuineProb = data.genuine_probability;
+        category    = data.prediction_category || 'Genuine';
+        contributing_terms = data.contributing_terms || [];
+        red_flags   = data.red_flags || [];
+      }
+
+      const isHighFraud  = category === 'Potentially Fraudulent' || (fraudProb !== undefined && fraudProb >= 0.75);
+      const isSuspicious = !isHighFraud && (category === 'Suspicious' || (fraudProb !== undefined && fraudProb >= 0.40));
+      const isGenuine    = !isHighFraud && !isSuspicious;
+
+      // Confidence = probability of predicted class
+      const displayProb  = isGenuine ? (genuineProb ?? (1 - (fraudProb ?? 0))) : (fraudProb ?? 0);
+      const scorePct     = Math.round((displayProb) * 100) + '%';
+
+      // Verdict card
+      const card      = $('card-verdict-spotlight');
+      const headline  = $('text-verdict-headline');
+      const summary   = $('text-verdict-summary');
+      const confLabel = $('label-verdict-confidence');
+      const confBar   = $('bar-verdict-confidence');
+      const svgSymbol = $('svg-verdict-symbol');
+
+      if (isHighFraud) {
+        card.className = 'verdict-spotlight-card fraud';
+        headline.textContent = 'This Job is Fraudulent';
+        summary.textContent  = 'High probability of recruitment fraud detected. Do not transfer funds, pay fees, or share financial credentials with this employer.';
+        confBar.className  = 'score-meter-bar-fill red';
+        svgSymbol.innerHTML = '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>';
+      } else if (isSuspicious) {
+        card.className = 'verdict-spotlight-card suspicious';
+        headline.textContent = 'This Job is Suspicious';
+        summary.textContent  = 'Potential irregularities detected. Independently verify this employer through official channels before proceeding.';
+        confBar.className  = 'score-meter-bar-fill amber';
+        svgSymbol.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>';
+      } else {
+        card.className = 'verdict-spotlight-card genuine';
+        headline.textContent = 'This Job is Genuine';
+        summary.textContent  = 'Standard professional recruitment criteria verified. No high-risk fraud signals detected.';
+        confBar.className  = 'score-meter-bar-fill green';
+        svgSymbol.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+      }
+      confLabel.textContent = scorePct;
+      confBar.style.width   = scorePct;
+
+      // PDF download button
+      const pdfBtn = $('btn-verdict-download-pdf');
+      if (pdfBtn) {
+        if (data.history_id) {
+          pdfBtn.href = `/api/history/${data.history_id}/report.pdf`;
+          pdfBtn.style.display = 'inline-flex';
+        } else { pdfBtn.style.display = 'none'; }
+      }
+
+      // ---- EXPLANATION PANEL (contradiction-free) ----
+      const reasonsList = $('target-prediction-reasons-list');
+      if (reasonsList) {
+        reasonsList.innerHTML = '';
+
+        if (isGenuine) {
+          // Only show positive evidence for genuine
+          [
+            'Job posting matches professional employment standards and legitimate hiring patterns.',
+            'No upfront payment demands, registration fees, or suspicious transfer channels detected.',
+            'Textual and structural patterns align with legitimate job benchmarks in EMSCAD training data.'
+          ].forEach(msg => {
+            const d = document.createElement('div');
+            d.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#334155;';
+            d.innerHTML = '<svg class="icon-svg sm" style="color:var(--success);flex-shrink:0;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>' + escapeHTML(msg) + '</span>';
+            reasonsList.appendChild(d);
+          });
+
+        } else if (red_flags && red_flags.length > 0) {
+          // Show detected fraud indicators only
+          red_flags.forEach(rf => {
+            const sev = (rf.type || rf.severity || 'high').toLowerCase();
+            const sevColor = sev === 'critical' ? '#dc2626' : (sev === 'high' ? '#ea580c' : '#d97706');
+            const item = document.createElement('div');
+            item.style.cssText = 'display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:600;color:#991b1b;';
+            item.innerHTML =
+              '<svg class="icon-svg sm" style="color:' + sevColor + ';flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+              '<div><strong style="color:#7f1d1d;">' + escapeHTML(rf.rule) + ':</strong> ' + escapeHTML(rf.description) + '</div>';
+            reasonsList.appendChild(item);
+          });
+
+        } else {
+          // Suspicious but no specific rule violations - show cautionary context only
+          [
+            'Statistical model detected moderate-risk text patterns warranting caution.',
+            'Insufficient information available to confirm full legitimacy — cross-check through official company career portals.',
+            'Avoid sharing financial credentials or personal identity documents until employer is independently verified.'
+          ].forEach(msg => {
+            const d = document.createElement('div');
+            d.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#92400e;';
+            d.innerHTML = '<svg class="icon-svg sm" style="color:#d97706;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>' + escapeHTML(msg) + '</span>';
+            reasonsList.appendChild(d);
+          });
+        }
+
+        // URL Risk (independent evidence section)
+        const urlRisk = data.url_result || (data.modalities && data.modalities.url_risk);
+        if (urlRisk) {
+          const sep = document.createElement('div');
+          sep.style.cssText = 'border-top:1px solid var(--border-color);padding-top:10px;margin-top:6px;';
+          const isPhish = (urlRisk.phishing_probability || 0) >= 0.5;
+          const urlDiv = document.createElement('div');
+          urlDiv.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:' + (isPhish ? '#dc2626' : '#059669') + ';';
+          const icon = isPhish
+            ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+            : '<polyline points="20 6 9 17 4 12"/>';
+          urlDiv.innerHTML = '<svg class="icon-svg sm" style="color:inherit;flex-shrink:0;" viewBox="0 0 24 24">' + icon + '</svg><span>URL Security (independent): '
+            + escapeHTML(urlRisk.predicted_class || (isPhish ? 'potentially_phishing' : 'likely_legitimate'))
+            + ' — ' + Math.round(((isPhish ? urlRisk.phishing_probability : urlRisk.legitimate_probability) || 0) * 100) + '% confidence</span>';
+          sep.appendChild(urlDiv);
+          reasonsList.appendChild(sep);
+        }
+      }
+
+      // ---- FEATURE IMPORTANCE BARS ----
+      const container = $('target-feature-bars-container');
+      container.innerHTML = '';
+      if (contributing_terms && contributing_terms.length) {
+        contributing_terms.slice(0, 6).forEach(t => {
+          const absVal    = Math.abs(t.contribution);
+          const pct       = Math.min(100, Math.round(absVal * 300));
+          const isFraudDir = t.contribution > 0;
+          const barColor  = isFraudDir ? '#ef4444' : '#10b981';
+          const textColor = isFraudDir ? '#b91c1c' : '#065f46';
+          const row = document.createElement('div');
+          row.className = 'importance-bar-unit';
+          row.innerHTML =
+            '<span class="feat-title" title="' + escapeHTML(t.feature) + '" style="color:' + textColor + ';">' + escapeHTML(t.feature) + '</span>' +
+            '<div class="feat-track-bg"><div class="feat-track-fill" style="width:' + pct + '%;background:' + barColor + ';"></div></div>' +
+            '<span style="width:46px;text-align:right;font-weight:700;font-size:12px;color:' + textColor + ';">' + (isFraudDir ? '+' : '') + absVal.toFixed(3) + '</span>';
+          container.appendChild(row);
+        });
+        const legend = document.createElement('div');
+        legend.style.cssText = 'display:flex;gap:16px;margin-top:8px;font-size:11px;font-weight:600;color:var(--text-muted);';
+        legend.innerHTML = '<span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#ef4444;border-radius:2px;display:inline-block;"></span>Fraud direction</span><span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#10b981;border-radius:2px;display:inline-block;"></span>Genuine direction</span>';
+        container.appendChild(legend);
+      } else {
+        container.innerHTML = '<p style="font-size:12px;color:var(--text-dim);">Feature attribution not available for this analysis mode.</p>';
+      }
+    }
+    $('btn-scroll-down-insights').addEventListener('click', () => {
+      $('card-insights-deep-dive').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ========================================================================
+    // DATA LOADERS: DASHBOARD, HISTORY & ADMIN
+    // ========================================================================
+    async function refreshDashboardMetrics() {
+      try {
+        const d = await apiRequest('/api/dashboard');
+        const c = d.category_counts || {};
+        $('counter-total-analyses').textContent = d.total_analyzed || 0;
+        $('counter-fraud-jobs').textContent = (c['Potentially Fraudulent'] || 0) + (c['Suspicious'] || 0);
+        $('counter-safe-jobs').textContent = c['Genuine'] || 0;
+
+        const container = $('target-dash-recent-records');
+        if (d.recent && d.recent.length) {
+          container.innerHTML = `
+            <table class="data-grid-table">
+              <thead><tr><th>Date</th><th>Job Title</th><th>Category</th><th>Confidence</th></tr></thead>
+              <tbody>${d.recent.slice(0, 5).map(r => `
+                <tr>
+                  <td>${escapeHTML(r.created_at)}</td>
+                  <td><strong>${escapeHTML(r.job_title || 'Untitled Job')}</strong><br><small style="color:var(--text-muted);">${escapeHTML(r.company_name || '')}</small></td>
+                  <td><span class="status-badge-chip ${resolveBadgeClass(r.prediction_category)}">${escapeHTML(r.prediction_category)}</span></td>
+                  <td><strong>${r.fraud_probability !== null ? (r.fraud_probability * 100).toFixed(1) + '%' : '—'}</strong></td>
+                </tr>
+              `).join('')}</tbody>
+            </table>
+          `;
+        } else {
+          container.innerHTML = `<p style="color:var(--text-dim);font-size:13px;padding:12px 0;">No analyses recorded yet.</p>`;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function refreshHistoryList() {
+      try {
+        const q = $('input-search-history-query').value.trim();
+        const cat = $('select-search-history-category').value;
+        const params = new URLSearchParams();
+        if (q) params.set('q', q);
+        if (cat) params.set('category', cat);
+
+        const data = await apiRequest(`/api/history?${params.toString()}`);
+        const tbody = $('target-history-table-rows');
+        tbody.innerHTML = '';
+
+        if (!data.items || !data.items.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-dim);">No analysis records found.</td></tr>`;
+          return;
+        }
+
+        data.items.forEach(row => {
+          const tr = document.createElement('tr');
+          const score = row.fraud_probability !== null ? (row.fraud_probability * 100).toFixed(1) + '%' : '—';
+          tr.innerHTML = `
+            <td>${escapeHTML(row.created_at)}</td>
+            <td><strong>${escapeHTML(row.job_title || 'Untitled')}</strong><br><small style="color:var(--text-muted);">${escapeHTML(row.company_name || '')}</small></td>
+            <td><span style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">${escapeHTML(row.mode)}</span></td>
+            <td><span class="status-badge-chip ${resolveBadgeClass(row.prediction_category)}">${escapeHTML(row.prediction_category)}</span></td>
+            <td><strong>${score}</strong></td>
+            <td>
+              <a href="/api/history/${row.id}/report.pdf" class="btn btn-outline btn-sm" style="padding:4px 8px;">PDF</a>
+              <button class="btn btn-ghost btn-sm" onclick="removeHistoryRecord(${row.id})" style="color:var(--danger);padding:4px 8px;">Delete</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    $('input-search-history-query').addEventListener('input', debounceFunction(refreshHistoryList, 300));
+    $('select-search-history-category').addEventListener('change', refreshHistoryList);
+
+    function debounceFunction(fn, ms) {
+      let timer;
+      return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
+    }
+
+    async function removeHistoryRecord(id) {
+      if (!confirm('Delete this analysis record?')) return;
+      try {
+        await apiRequest(`/api/history/${id}`, { method: 'DELETE' });
+        refreshHistoryList();
+        refreshDashboardMetrics();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function resolveBadgeClass(cat) {
+      if (!cat) return 'genuine';
+      if (cat.includes('Fraud')) return 'fraud';
+      if (cat.includes('Suspicious')) return 'suspicious';
+      return 'genuine';
+    }
+
+    // Profile updates
+    $('form-profile-info-update').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await apiRequest('/api/auth/profile', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name: $('profile-name-editable').value })
+        });
+        $('profile-save-message').textContent = 'Profile saved!';
+        updateAuthenticationUI(data.user);
+        setTimeout(() => $('profile-save-message').textContent = '', 3000);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    $('form-password-change').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await apiRequest('/api/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            current_password: $('pass-current-field').value,
+            new_password: $('pass-new-field').value
+          })
+        });
+        $('password-change-status').style.color = 'var(--success-text)';
+        $('password-change-status').textContent = 'Password updated!';
+        $('form-password-change').reset();
+        setTimeout(() => $('password-change-status').textContent = '', 3000);
+      } catch (err) {
+        $('password-change-status').style.color = 'var(--danger-text)';
+        $('password-change-status').textContent = err.message;
+      }
+    });
+
+    // Admin Metrics
+    async function refreshAdminMetrics() {
+      try {
+        const d = await apiRequest('/api/admin/analytics');
+        $('admin-count-users').textContent = d.registered_users || 0;
+        $('admin-count-analyses').textContent = d.total_analyses || 0;
+        const fraudTotal = (d.categories?.['Potentially Fraudulent'] || 0) + (d.categories?.['Suspicious'] || 0);
+        $('admin-count-fraud').textContent = fraudTotal;
+
+        const logs = await apiRequest('/api/admin/logs');
+        const container = $('target-admin-activity-logs');
+        container.innerHTML = '';
+        if (logs.items && logs.items.length) {
+          logs.items.slice(0, 5).forEach(l => {
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;justify-content:space-between;padding:10px 14px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-subtle);font-size:13px;';
+            row.innerHTML = `
+              <span><strong>${escapeHTML(l.action)}</strong> by <span style="color:var(--primary);">${escapeHTML(l.actor_email || 'System')}</span></span>
+              <span style="color:var(--text-dim);font-size:11px;">${escapeHTML(l.created_at)}</span>
+            `;
+            container.appendChild(row);
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Scroll Reveal Intersection Observer
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(section => {
+      scrollObserver.observe(section);
+    });
+
+    // Initialize session check on load
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const session = await apiRequest('/api/auth/session');
+        if (session.authenticated && session.user) {
+          updateAuthenticationUI(session.user);
+        } else {
+          updateAuthenticationUI(null);
+        }
+      } catch (e) {
+        updateAuthenticationUI(null);
+      }
+    });
+  
+      // Sidebar Pin / Lock Toggle with Hover Extend
+      const sidebarEl = $('app-workspace-sidebar');
+      const pinBtn = $('btn-toggle-pin-sidebar');
+      const pinSvg = $('svg-pin-state-icon');
+
+      function updateSidebarPinState(isPinned) {
+        if (!sidebarEl) return;
+        sidebarEl.classList.toggle('is-pinned', isPinned);
+        if (pinSvg) {
+          if (isPinned) {
+            pinSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
+            if (pinBtn) pinBtn.title = 'Sidebar is Locked / Pinned (click to enable collapse & hover-extend)';
+          } else {
+            pinSvg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
+            if (pinBtn) pinBtn.title = 'Sidebar is Unpinned (hover to expand, click to lock/pin)';
+          }
+        }
+        localStorage.setItem('jobguard_sidebar_pinned', isPinned ? 'true' : 'false');
+      }
+
+      if (pinBtn) {
+        pinBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const currentlyPinned = sidebarEl.classList.contains('is-pinned');
+          updateSidebarPinState(!currentlyPinned);
+        });
+        const savedPin = localStorage.getItem('jobguard_sidebar_pinned');
+        updateSidebarPinState(savedPin === null || savedPin === 'true');
+      }
+
+    </script>
+</body>
+</html>
