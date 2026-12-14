@@ -49,7 +49,11 @@ def _session_secret() -> str:
     configured = os.environ.get("JOBSHIELD_SECRET_KEY")
     if configured:
         return configured
-    secret_path = ROOT / "database" / ".session_secret"
+    secret_path = (
+        Path("/tmp/.jobshield_session_secret")
+        if os.environ.get("VERCEL")
+        else ROOT / "database" / ".session_secret"
+    )
     secret_path.parent.mkdir(parents=True, exist_ok=True)
     if not secret_path.exists():
         secret_path.write_text(secrets.token_urlsafe(48), encoding="ascii")
