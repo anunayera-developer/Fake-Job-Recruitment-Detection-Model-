@@ -10,6 +10,7 @@ import re
 import secrets
 import smtplib
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from pathlib import Path
@@ -42,7 +43,8 @@ from backend.security import (
 
 app = FastAPI(title="JobShield AI Research API", version="0.1.0")
 FRONTEND = ROOT / "frontend"
-app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
+if FRONTEND.is_dir():
+    app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
 
 
 def _session_secret() -> str:
@@ -50,7 +52,7 @@ def _session_secret() -> str:
     if configured:
         return configured
     secret_path = (
-        Path("/tmp/.jobshield_session_secret")
+        Path(tempfile.gettempdir()) / ".jobshield_session_secret"
         if os.environ.get("VERCEL")
         else ROOT / "database" / ".session_secret"
     )
@@ -396,7 +398,8 @@ def reset_password(payload: ResetPasswordRequest):
 def _load_model(path: Path):
     try:
         return joblib.load(path)
-    except FileNotFoundError:
+    except Exception as error:
+        print(f"[JobShield] Warning: could not load model {path.name}: {error}", file=sys.stderr)
         return None
 
 

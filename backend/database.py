@@ -2,13 +2,14 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import tempfile
 from pathlib import Path
 from typing import Iterator
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATABASE = (
-    Path("/tmp/jobshield.sqlite3")
+    Path(tempfile.gettempdir()) / "jobshield.sqlite3"
     if os.environ.get("VERCEL")
     else ROOT / "database" / "jobshield.sqlite3"
 )

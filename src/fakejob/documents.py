@@ -4,7 +4,6 @@ from functools import lru_cache
 from io import BytesIO
 from pathlib import PurePath
 
-import fitz
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
@@ -57,6 +56,8 @@ def extract_image_text(filename: str, content: bytes) -> str:
 
 
 def extract_pdf_text(filename: str, content: bytes) -> str:
+    import fitz
+
     _validate_size(content)
     if PurePath(filename).suffix.lower() != ".pdf" or not content.startswith(b"%PDF"):
         raise ValueError("The uploaded file is not a valid PDF.")
