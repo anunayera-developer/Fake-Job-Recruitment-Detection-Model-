@@ -24,7 +24,10 @@ from pydantic import BaseModel, Field, field_validator
 from starlette.middleware.sessions import SessionMiddleware
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 from fakejob.documents import MAX_UPLOAD_BYTES, extract_image_text, extract_pdf_text
 from fakejob.text import combine_job_fields, explain_text_prediction
@@ -51,15 +54,19 @@ def _session_secret() -> str:
     configured = os.environ.get("JOBSHIELD_SECRET_KEY")
     if configured:
         return configured
+    is_serverless = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
     secret_path = (
         Path(tempfile.gettempdir()) / ".jobshield_session_secret"
-        if os.environ.get("VERCEL")
+        if is_serverless
         else ROOT / "database" / ".session_secret"
     )
-    secret_path.parent.mkdir(parents=True, exist_ok=True)
-    if not secret_path.exists():
-        secret_path.write_text(secrets.token_urlsafe(48), encoding="ascii")
-    return secret_path.read_text(encoding="ascii").strip()
+    try:
+        secret_path.parent.mkdir(parents=True, exist_ok=True)
+        if not secret_path.exists():
+            secret_path.write_text(secrets.token_urlsafe(48), encoding="ascii")
+        return secret_path.read_text(encoding="ascii").strip()
+    except OSError:
+        return secrets.token_urlsafe(48)
 
 
 app.add_middleware(
@@ -70,7 +77,10 @@ app.add_middleware(
     same_site="lax",
     https_only=os.environ.get("JOBSHIELD_HTTPS_ONLY", "0") == "1",
 )
-initialize_database()
+try:
+    initialize_database()
+except Exception as db_error:
+    print(f"[JobShield] Warning: database init deferred: {db_error}", file=sys.stderr)
 
 
 class TextRequest(BaseModel):

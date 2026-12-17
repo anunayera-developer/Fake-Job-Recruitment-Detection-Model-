@@ -56,11 +56,22 @@ def extract_image_text(filename: str, content: bytes) -> str:
 
 
 def extract_pdf_text(filename: str, content: bytes) -> str:
-    import fitz
-
     _validate_size(content)
     if PurePath(filename).suffix.lower() != ".pdf" or not content.startswith(b"%PDF"):
         raise ValueError("The uploaded file is not a valid PDF.")
+    try:
+        import fitz
+    except ImportError:
+        from pypdf import PdfReader
+
+        try:
+            reader = PdfReader(BytesIO(content))
+        except Exception as error:
+            raise ValueError("The uploaded PDF could not be opened.") from error
+        if len(reader.pages) > MAX_PDF_PAGES:
+            raise ValueError(f"PDFs are limited to {MAX_PDF_PAGES} pages.")
+        return "\n".join((page.extract_text() or "").strip() for page in reader.pages if (page.extract_text() or "").strip())
+
     try:
         document = fitz.open(stream=content, filetype="pdf")
     except Exception as error:

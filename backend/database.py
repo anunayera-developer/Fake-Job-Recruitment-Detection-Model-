@@ -8,9 +8,10 @@ from typing import Iterator
 
 
 ROOT = Path(__file__).resolve().parents[1]
+_IS_SERVERLESS = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
 DEFAULT_DATABASE = (
     Path(tempfile.gettempdir()) / "jobshield.sqlite3"
-    if os.environ.get("VERCEL")
+    if _IS_SERVERLESS
     else ROOT / "database" / "jobshield.sqlite3"
 )
 
